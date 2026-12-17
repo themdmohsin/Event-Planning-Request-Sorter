@@ -49,3 +49,7 @@ The default log is `data/requests.jsonl`. Each UTF-8 line contains the original 
 ```
 
 GitHub Actions runs pytest on pushes and pull requests using Python 3.12. Tests cover the dataset, special tokens, training, checkpoint loading, command-line predictions and append-only logging. Model tests download public weights on first use. Six unseen examples check the shipped checkpoint, one per category. This small check does not estimate accuracy on real client traffic.
+
+## Explore the implementation
+
+Start with the [application entry point](app/cli.py) to follow a request through the program. The automated examples cover [core](tests/test_core.py), [delivery](tests/test_delivery.py), [smoke](tests/test_smoke.py).
